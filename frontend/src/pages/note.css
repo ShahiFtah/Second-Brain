@@ -1,0 +1,132 @@
+:root {
+  --bg: #0f0f13;
+  --surface: #18181f;
+  --border: #2a2a35;
+  --text: #e8e8f0;
+  --muted: #7a7a90;
+  --accent: #7c6af7;
+  --accent-hover: #6b59e8;
+  --danger: #f04f4f;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+}
+
+.note-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.note-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 6px 0;
+  transition: color 0.15s;
+}
+.btn-back:hover { color: var(--text); }
+
+.note-actions { display: flex; align-items: center; gap: 10px; }
+
+.saved-badge {
+  font-size: 13px;
+  color: #4caf88;
+  font-weight: 500;
+}
+
+.btn-save {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-save:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-save:disabled { opacity: 0.5; }
+
+.btn-delete {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 7px;
+  padding: 7px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.btn-delete:hover { color: var(--danger); border-color: var(--danger); }
+
+.note-editor {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 32px 0;
+  gap: 12px;
+}
+
+.note-title-input {
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  width: 100%;
+}
+
+.note-tags-input {
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: var(--muted);
+  width: 100%;
+}
+.note-tags-input::placeholder { color: var(--border); }
+
+.note-content-input {
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.75;
+  flex: 1;
+  resize: none;
+  font-family: inherit;
+  width: 100%;
+}
+.note-content-input::placeholder { color: var(--border); }
+
+.note-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: var(--muted);
+}
